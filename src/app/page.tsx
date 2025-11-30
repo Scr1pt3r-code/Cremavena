@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ContactForm } from './components/ContactForm';
 import { MobileMenu } from './components/MobileMenu';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -11,9 +11,26 @@ export default function Home() {
   const [heroImageIndex, setHeroImageIndex] = useState(0);
   
   const heroImages = [
-    { src: '/Muestras2.png', alt: 'Empaque Premium - Reina Cremavena' },
-    { src: '/Muestras3.png', alt: 'Cremavena Lista para Disfrutar' },
-   
+    { 
+      src: '', 
+      alt: 'Reina Cremavena - Crema Dorada',
+      color: 'linear-gradient(135deg, #f9e8b4 0%, #f4e4c1 100%)'
+    },
+    { 
+      src: '', 
+      alt: 'Reina Cremavena - Azul Royal',
+      color: 'linear-gradient(135deg, #2B5C9E 0%, #1f3056 100%)'
+    },
+    { 
+      src: '', 
+      alt: 'Reina Cremavena - Crema Claro',
+      color: 'linear-gradient(135deg, #fef4d8 0%, #f9e8b4 100%)'
+    },
+    { 
+      src: '', 
+      alt: 'Reina Cremavena - Navy',
+      color: 'linear-gradient(135deg, #1f3056 0%, #2B5C9E 100%)'
+    },
   ];
 
   const nextHeroImage = () => {
@@ -23,6 +40,15 @@ export default function Home() {
   const prevHeroImage = () => {
     setHeroImageIndex((prev) => (prev - 1 + heroImages.length) % heroImages.length);
   };
+  
+  // Auto-play del slider cada 5 segundos
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextHeroImage();
+    }, 5000);
+    
+    return () => clearInterval(interval);
+  }, [heroImageIndex]);
   
   const features = [
     {
@@ -45,9 +71,10 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#f9e8b4] via-[#fef4d8] to-[#f4e4c1]">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-[#fef4d8]/95 backdrop-blur-md border-b border-[#2B5C9E]/20">
+      <nav className="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#2B5C9E]/10 shadow-sm">
         <div className="container mx-auto px-6 py-3">
           <div className="flex items-center justify-between">
+            {/* Logo - Left */}
             <a href="#inicio" className="flex items-center -my-2 group cursor-pointer">
               <img 
                 src="/Logo.png" 
@@ -55,6 +82,17 @@ export default function Home() {
                 className="h-16 w-auto object-contain transition-transform duration-300 ease-in-out group-hover:scale-125"
               />
             </a>
+            
+            {/* CREMAVENA - Center (Hidden on mobile) */}
+            <div className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <a href="#inicio" className="group cursor-pointer">
+                <h1 className="text-3xl font-black tracking-wider bg-gradient-to-r from-[#2B5C9E] to-[#1f3056] bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                  CREMAVENA
+                </h1>
+              </a>
+            </div>
+            
+            {/* Menu - Right */}
             <div className="hidden md:flex items-center space-x-6">
               <a href="#producto" className="text-[#1f3056] hover:text-[#2B5C9E] transition-colors font-medium">Producto</a>
               <a href="#beneficios" className="text-[#1f3056] hover:text-[#2B5C9E] transition-colors font-medium">Beneficios</a>
@@ -72,6 +110,7 @@ export default function Home() {
                 </svg>
               </a>
             </div>
+            
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(true)}
@@ -88,138 +127,215 @@ export default function Home() {
       {/* Mobile Menu */}
       <MobileMenu isOpen={mobileMenuOpen} setIsOpen={setMobileMenuOpen} />
 
-      {/* Hero Section - Video Background Style */}
-      <section id="inicio" className="relative pt-20 flex items-center overflow-hidden min-h-[95vh]">
-        {/* Animated Background simulando video */}
+      {/* Hero Section - Estilo Oat Haus con Slider de Fondo */}
+      <section id="inicio" className="relative pt-20 overflow-hidden h-screen">
+        {/* Slider de Fondos (Colores Sólidos o Imágenes) */}
         <div className="absolute inset-0">
-          {/* Base gradient animado */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2B5C9E] via-[#1f3056] to-[#2B5C9E] animate-gradient"></div>
-          
-          {/* Overlay pattern animado */}
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OSA0IDQgNCA0LTEuNzkgNC00em0wLTEwYzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLjc5IDQtNHptMC0xMGMwLTIuMjEtMS43OS00LTQtNHMtNCAxLjc5LTQgNCAxLjc5IDQgNCA0IDQtMS43OSA0LTR6Ii8+PC9nPjwvZz48L3N2Zz4=')] animate-pulse"></div>
-          </div>
-          
-          {/* Círculos animados flotantes */}
-          <div className="absolute top-20 left-10 w-96 h-96 bg-[#f9e8b4]/20 rounded-full blur-3xl animate-blob"></div>
-          <div className="absolute top-40 right-10 w-96 h-96 bg-[#f4e4c1]/20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
-          <div className="absolute -bottom-20 left-1/3 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
-          
-          {/* Overlay oscuro con gradiente para legibilidad */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1f3056]/60 via-[#2B5C9E]/50 to-[#1f3056]/70"></div>
+          {heroImages.map((image, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                heroImageIndex === index ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              {image.src ? (
+                // Si hay imagen, mostrarla
+                <>
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover"
+                  />
+                  {/* Overlay para legibilidad */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#fef4d8]/50 via-[#f9e8b4]/30 to-transparent"></div>
+                </>
+              ) : (
+                // Si no hay imagen, usar color sólido con patrón
+                <div 
+                  className="w-full h-full relative"
+                  style={{ background: image.color }}
+                >
+                  {/* Patrón decorativo sutil con blobs animados */}
+                  <div className="absolute inset-0 opacity-10">
+                    <div className="absolute top-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl animate-blob"></div>
+                    <div className="absolute bottom-20 left-20 w-80 h-80 bg-white rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+                    <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-white rounded-full blur-3xl animate-blob animation-delay-4000"></div>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
         </div>
         
-        <div className="container mx-auto px-6 py-16 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+        {/* Controles del Slider - Estilo Minimalista */}
+        <button
+          onClick={prevHeroImage}
+          className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/90 hover:bg-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110"
+          aria-label="Imagen anterior"
+        >
+          <svg className="w-7 h-7 text-[#2B5C9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          onClick={nextHeroImage}
+          className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/90 hover:bg-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110"
+          aria-label="Siguiente imagen"
+        >
+          <svg className="w-7 h-7 text-[#2B5C9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+        
+        {/* Indicadores del Slider */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {heroImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setHeroImageIndex(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                heroImageIndex === index 
+                  ? 'bg-[#2B5C9E] w-8' 
+                  : 'bg-white/50 hover:bg-white/80'
+              }`}
+              aria-label={`Ir a imagen ${index + 1}`}
+            />
+          ))}
+        </div>
+        
+        <div className="container mx-auto px-6 py-8 relative z-10 h-full flex items-center">
+          <div className="max-w-7xl mx-auto w-full">
             
-            {/* Columna Izquierda - Contenido con contraste para video bg */}
-            <div className="space-y-6 animate-fade-in-up">
-              {/* Badge */}
-              <div className="inline-flex items-center bg-[#f9e8b4] text-[#1f3056] px-5 py-2.5 rounded-full text-sm font-bold shadow-2xl">
-                <span className="mr-2 animate-pulse">⭐</span>
-                PRODUCTO PREMIUM
-              </div>
+            {/* Contenido Minimalista Estilo Oat Haus */}
+            <div className="max-w-2xl mx-auto text-left pl-8 lg:pl-16 animate-fade-in-up">
               
-              {/* Título principal - Color blanco para contraste */}
-              <div>
-                <h1 className="text-5xl lg:text-7xl font-black text-white leading-none mb-3 drop-shadow-2xl">
-                  Reina
-                  <span className="block bg-gradient-to-r from-[#f9e8b4] to-[#f4e4c1] bg-clip-text text-transparent mt-2">
-                    Cremavena
-                  </span>
-                </h1>
-                <p className="text-2xl lg:text-3xl font-light text-[#f9e8b4] italic">
-                  Casera
-                </p>
-              </div>
+              {/* Título Principal - Bold y Grande con contraste adaptativo */}
+              <h1 className={`text-6xl lg:text-8xl font-black leading-none tracking-tight mb-6 drop-shadow-2xl transition-colors duration-1000 ${
+                heroImageIndex === 1 || heroImageIndex === 3 
+                  ? 'text-white' 
+                  : 'text-[#1f3056]'
+              }`}>
+                Energía
+                <span className={`block mt-2 ${
+                  heroImageIndex === 1 || heroImageIndex === 3 
+                    ? 'text-[#f9e8b4]' 
+                    : 'text-[#2B5C9E]'
+                }`}>Cremosa</span>
+              </h1>
               
-              {/* Descripción - Texto claro */}
-              <p className="text-lg lg:text-xl text-white/90 leading-relaxed max-w-xl drop-shadow-lg">
-                Avena instantánea de <span className="font-bold text-[#f9e8b4]">calidad premium</span> que se disuelve perfectamente. 
-                <span className="block mt-2 text-base">✨ Sin grumos • Textura cremosa garantizada</span>
+              {/* Descripción Directa con contraste adaptativo */}
+              <p className={`text-2xl lg:text-3xl font-bold leading-relaxed mb-8 drop-shadow-lg max-w-lg transition-colors duration-1000 ${
+                heroImageIndex === 1 || heroImageIndex === 3 
+                  ? 'text-white' 
+                  : 'text-[#1f3056]'
+              }`}>
+                Deliciosa, cremosa y lista en segundos. 
+                <span className={heroImageIndex === 1 || heroImageIndex === 3 ? 'text-[#f9e8b4]' : 'text-[#2B5C9E]'}> Sin grumos</span>, 
+                solo pura avena colombiana. 🌾
               </p>
               
-              {/* Stats rápidas - Con fondo semi-transparente */}
-              <div className="grid grid-cols-3 gap-4 max-w-md">
-                <div className="bg-white/20 backdrop-blur-md p-4 rounded-xl border border-white/30 text-center hover:bg-white/30 transition-all duration-300">
-                  <div className="text-3xl font-black text-[#f9e8b4]">60g</div>
-                  <div className="text-xs text-white/80 mt-1 font-semibold">Contenido</div>
-                </div>
-                <div className="bg-white/20 backdrop-blur-md p-4 rounded-xl border border-white/30 text-center hover:bg-white/30 transition-all duration-300">
-                  <div className="text-3xl font-black text-[#f9e8b4]">1L</div>
-                  <div className="text-xs text-white/80 mt-1 font-semibold">Rinde</div>
-                </div>
-                <div className="bg-white/20 backdrop-blur-md p-4 rounded-xl border border-white/30 text-center hover:bg-white/30 transition-all duration-300">
-                  <div className="text-3xl font-black text-[#f9e8b4]">100%</div>
-                  <div className="text-xs text-white/80 mt-1 font-semibold">Natural</div>
-                </div>
+              {/* CTA Button Grande */}
+              <div className="flex gap-4">
+                <a 
+                  href="#contacto"
+                  className="inline-block bg-[#1f3056] hover:bg-[#2B5C9E] text-white text-xl font-black px-10 py-5 rounded-full shadow-2xl hover:shadow-3xl hover:scale-105 transition-all duration-300"
+                >
+                  Pruébala Ahora
+                </a>
+                <a 
+                  href="#producto"
+                  className="inline-block bg-white/90 hover:bg-white text-[#1f3056] text-xl font-black px-10 py-5 rounded-full shadow-2xl hover:shadow-3xl hover:scale-105 transition-all duration-300"
+                >
+                  Conocer Más
+                </a>
               </div>
               
-              {/* Trust badges - Estilo video hero */}
-              <div className="flex flex-wrap gap-4 items-center pt-6">
-                <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md px-5 py-3 rounded-full border border-white/20">
-                  <div className="w-8 h-8 bg-[#f9e8b4] rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#1f3056] text-sm font-bold">✓</span>
-                  </div>
-                  <span className="font-semibold text-white">Envío a todo Colombia</span>
-                </div>
-                <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md px-5 py-3 rounded-full border border-white/20">
-                  <div className="w-8 h-8 bg-[#f9e8b4] rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#1f3056] text-sm font-bold">✓</span>
-                  </div>
-                  <span className="font-semibold text-white">+5,000 clientes</span>
-                </div>
-              </div>
             </div>
-            
-            {/* Columna Derecha - Producto destacado en video style */}
-            <div className="relative lg:h-[500px] flex items-center justify-center">
-              {/* Glow effect brillante */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-[450px] h-[450px] bg-white/20 rounded-full blur-3xl animate-pulse"></div>
-              </div>
-              
-              {/* Imagen del Producto con efecto cinematográfico */}
-              <div className="relative z-10 w-full max-w-lg animate-fade-in-up">
-                {/* Spotlight effect debajo */}
-                <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 w-4/5 h-16 bg-[#f9e8b4]/30 rounded-full blur-3xl"></div>
-                
-                {/* Contenedor de la imagen */}
-                <div className="relative group">
-                  {/* Anillo brillante animado */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#f9e8b4]/40 to-white/30 rounded-3xl blur-2xl group-hover:blur-3xl transition-all duration-500 animate-pulse"></div>
-                  
-                  {/* Imagen principal con fondo semi-transparente */}
-                  <div className="relative bg-white/10 backdrop-blur-lg p-10 rounded-3xl border-2 border-white/30 shadow-2xl hover:scale-105 transition-transform duration-500">
-                    <img 
-                      src="/Muestras2.png"
-                      alt="Reina Cremavena - Producto Premium"
-                      className="w-full h-auto object-contain drop-shadow-2xl animate-float filter brightness-110"
-                    />
-                    
-                    {/* Badge flotante - 60g Premium */}
-                    <div className="absolute -top-6 -right-6 bg-[#f9e8b4] text-[#1f3056] px-6 py-4 rounded-2xl shadow-2xl transform hover:rotate-0 rotate-6 transition-all duration-300 border-2 border-white/50">
-                      <div className="text-center">
-                        <div className="text-3xl font-black">60g</div>
-                        <div className="text-xs font-bold">Premium</div>
-                      </div>
-                    </div>
-                    
-                    {/* Badge "Sin Grumos" */}
-                    <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#f9e8b4] to-[#f4e4c1] text-[#1f3056] px-6 py-3 rounded-full shadow-2xl font-black text-sm border-2 border-white/50">
-                      ✨ Sin Grumos Garantizado
-                    </div>
-                    
-                    {/* Efecto de partículas flotantes */}
-                    <div className="absolute top-8 -left-4 w-3 h-3 bg-[#f9e8b4] rounded-full opacity-70 animate-ping"></div>
-                    <div className="absolute top-20 -right-6 w-2 h-2 bg-white rounded-full opacity-60 animate-ping" style={{ animationDelay: '0.5s' }}></div>
-                    <div className="absolute bottom-16 -left-8 w-2 h-2 bg-[#f9e8b4]/70 rounded-full opacity-50 animate-ping" style={{ animationDelay: '1s' }}></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
           </div>
+        </div>
+      </section>
+
+      {/* Badges Section - Estilo Oat Haus */}
+      <section className="py-12 px-6 bg-white relative overflow-hidden">
+        {/* Elemento decorativo de onda superior */}
+        <div className="absolute top-0 left-0 w-full h-24 -mt-12">
+          <svg className="w-full h-full" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="white"/>
+          </svg>
+        </div>
+        
+        <div className="container mx-auto relative z-10">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-black text-[#1f3056] mb-3">
+              100% Avena, 0% Compromisos
+            </h2>
+            <p className="text-lg text-[#4a5568] max-w-2xl mx-auto">
+              Todo lo que amas, sin nada de lo que no necesitas
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 max-w-6xl mx-auto">
+            {/* Badge 1: Sin Gluten */}
+            <div className="flex flex-col items-center group hover:scale-110 transition-transform duration-300">
+              <div className="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-full flex items-center justify-center mb-3 shadow-lg group-hover:shadow-2xl transition-shadow">
+                <span className="text-4xl">🌾</span>
+              </div>
+              <p className="text-center text-sm md:text-base font-bold text-[#1f3056]">Sin Gluten</p>
+              <p className="text-xs text-[#4a5568]">Certificado</p>
+            </div>
+            
+            {/* Badge 2: 100% Vegano */}
+            <div className="flex flex-col items-center group hover:scale-110 transition-transform duration-300">
+              <div className="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-full flex items-center justify-center mb-3 shadow-lg group-hover:shadow-2xl transition-shadow">
+                <span className="text-4xl">🌱</span>
+              </div>
+              <p className="text-center text-sm md:text-base font-bold text-[#1f3056]">100% Vegano</p>
+              <p className="text-xs text-[#4a5568]">Plant-Based</p>
+            </div>
+            
+            {/* Badge 3: Sin Azúcar Añadida */}
+            <div className="flex flex-col items-center group hover:scale-110 transition-transform duration-300">
+              <div className="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-full flex items-center justify-center mb-3 shadow-lg group-hover:shadow-2xl transition-shadow">
+                <span className="text-4xl">🚫</span>
+              </div>
+              <p className="text-center text-sm md:text-base font-bold text-[#1f3056]">Sin Azúcar</p>
+              <p className="text-xs text-[#4a5568]">Añadida</p>
+            </div>
+            
+            {/* Badge 4: Alto en Fibra */}
+            <div className="flex flex-col items-center group hover:scale-110 transition-transform duration-300">
+              <div className="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-full flex items-center justify-center mb-3 shadow-lg group-hover:shadow-2xl transition-shadow">
+                <span className="text-4xl">💪</span>
+              </div>
+              <p className="text-center text-sm md:text-base font-bold text-[#1f3056]">Alto en Fibra</p>
+              <p className="text-xs text-[#4a5568]">Digestión Sana</p>
+            </div>
+            
+            {/* Badge 5: Ingredientes Simples */}
+            <div className="flex flex-col items-center group hover:scale-110 transition-transform duration-300">
+              <div className="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-full flex items-center justify-center mb-3 shadow-lg group-hover:shadow-2xl transition-shadow">
+                <span className="text-4xl">✨</span>
+              </div>
+              <p className="text-center text-sm md:text-base font-bold text-[#1f3056]">Ingredientes</p>
+              <p className="text-xs text-[#4a5568]">Simples</p>
+            </div>
+            
+            {/* Badge 6: Sabor Increíble */}
+            <div className="flex flex-col items-center group hover:scale-110 transition-transform duration-300">
+              <div className="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-full flex items-center justify-center mb-3 shadow-lg group-hover:shadow-2xl transition-shadow">
+                <span className="text-4xl">😋</span>
+              </div>
+              <p className="text-center text-sm md:text-base font-bold text-[#1f3056]">Sabor</p>
+              <p className="text-xs text-[#4a5568]">Increíble</p>
+            </div>
+          </div>
+        </div>
+        
+        {/* Elemento decorativo de onda inferior */}
+        <div className="absolute bottom-0 left-0 w-full h-24 -mb-12">
+          <svg className="w-full h-full" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,32L48,42.7C96,53,192,75,288,80C384,85,480,75,576,64C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z" fill="white"/>
+          </svg>
         </div>
       </section>
 
@@ -299,8 +415,21 @@ export default function Home() {
       </section>
 
       {/* Recetas y Usos Section */}
-      <section id="recetas" className="py-16 px-6 bg-white">
-        <div className="container mx-auto">
+      <section id="recetas" className="py-16 px-6 bg-white relative overflow-hidden">
+        {/* Onda decorativa superior */}
+        <div className="absolute top-0 left-0 w-full h-32 -mt-16">
+          <svg className="w-full h-full" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,64L60,69.3C120,75,240,85,360,80C480,75,600,53,720,48C840,43,960,53,1080,64C1200,75,1320,85,1380,90.7L1440,96L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z" fill="white"/>
+          </svg>
+        </div>
+        
+        {/* Blobs decorativos de fondo */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-5">
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#2B5C9E] rounded-full blur-3xl animate-blob"></div>
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#f9e8b4] rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+        </div>
+        
+        <div className="container mx-auto relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-[#1f3056] mb-6">¿Cómo Preparar tu Cremavena?</h2>
             <p className="text-xl text-[#4a5568] max-w-2xl mx-auto">
@@ -395,8 +524,15 @@ export default function Home() {
       </section>
 
       {/* Benefits Section */}
-      <section id="beneficios" className="py-16 px-6">
-        <div className="container mx-auto">
+      <section id="beneficios" className="py-16 px-6 relative overflow-hidden">
+        {/* Elementos decorativos de fondo */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-20 right-10 w-72 h-72 bg-[#f9e8b4]/20 rounded-full blur-3xl animate-float"></div>
+          <div className="absolute bottom-20 left-10 w-96 h-96 bg-[#2B5C9E]/10 rounded-full blur-3xl animate-float animation-delay-2000"></div>
+          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[#f4e4c1]/20 rounded-full blur-3xl animate-bounce-slow"></div>
+        </div>
+        
+        <div className="container mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
               <h2 className="text-4xl font-bold text-[#1f3056]">
@@ -447,7 +583,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Precio y Compra Section - MOVIDO AQUÍ AL FINAL */}
+      {/* Precio y Compra Section */}
       <section className="py-16 px-6 bg-white">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
@@ -542,112 +678,191 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section id="preguntas" className="py-16 px-6 bg-gradient-to-br from-[#fef4d8] to-[#f9e8b4]">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-[#1f3056] mb-6">Preguntas Frecuentes</h2>
-            <p className="text-xl text-[#4a5568]">
-              Todo lo que necesitas saber sobre Reina Cremavena
+      <section id="preguntas" className="py-16 px-6 bg-gradient-to-br from-[#fef4d8] to-[#f9e8b4] relative overflow-hidden">
+        {/* Onda decorativa superior */}
+        <div className="absolute top-0 left-0 w-full h-32 -mt-16">
+          <svg className="w-full h-full" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,32L48,37.3C96,43,192,53,288,58.7C384,64,480,64,576,58.7C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="url(#gradient-faq)"/>
+            <defs>
+              <linearGradient id="gradient-faq" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style={{ stopColor: '#fef4d8', stopOpacity: 1 }} />
+                <stop offset="100%" style={{ stopColor: '#f9e8b4', stopOpacity: 1 }} />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        
+        {/* Elementos decorativos flotantes */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+          <div className="absolute top-32 right-20 text-8xl animate-float">🌾</div>
+          <div className="absolute bottom-32 left-20 text-7xl animate-bounce-slow animation-delay-2000">🥛</div>
+          <div className="absolute top-1/2 right-1/3 text-6xl animate-float animation-delay-4000">✨</div>
+        </div>
+        
+        <div className="container mx-auto max-w-5xl relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-5xl md:text-7xl font-black text-[#1f3056] mb-4 tracking-tight">
+              Got Questions?
+            </h2>
+            <p className="text-2xl md:text-3xl font-bold text-[#2B5C9E]">
+              We got answers 🙌
             </p>
           </div>
           
-          <div className="space-y-6">
+          <div className="grid md:grid-cols-2 gap-6 mb-12">
             {/* Pregunta 1 */}
-            <div className="bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-2xl p-6 md:p-8">
-              <h3 className="text-xl md:text-2xl font-bold text-[#1f3056] mb-4 flex items-start gap-3">
-                <span className="text-[#2B5C9E]">❓</span>
-                ¿Cuánto rinde un paquete de 60g?
-              </h3>
-              <p className="text-[#4a5568] text-lg pl-9">
-                Un paquete de 60g rinde aproximadamente <strong>1 litro</strong> de cremavena preparada, 
-                perfecto para 4 porciones individuales o desayunos familiares.
+            <div className="bg-white rounded-3xl p-8 hover-lift shadow-lg">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-white text-2xl font-bold">Q</span>
+                </div>
+                <h3 className="text-2xl font-black text-[#1f3056] pt-2">
+                  ¿Cuánto rinde?
+                </h3>
+              </div>
+              <p className="text-[#4a5568] text-lg leading-relaxed pl-16">
+                Un paquete rinde <span className="font-bold text-[#2B5C9E]">~1 litro</span> de cremavena. 
+                Perfecto para <span className="font-bold">4 porciones</span> o desayunos familiares 🥣
               </p>
             </div>
             
             {/* Pregunta 2 */}
-            <div className="bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-2xl p-6 md:p-8">
-              <h3 className="text-xl md:text-2xl font-bold text-[#1f3056] mb-4 flex items-start gap-3">
-                <span className="text-[#2B5C9E]">❓</span>
-                ¿Se disuelve completamente sin grumos?
-              </h3>
-              <p className="text-[#4a5568] text-lg pl-9">
-                ¡Sí! Reina Cremavena está formulada especialmente para disolverse <strong>completamente en cualquier líquido</strong>. 
-                Sin grumos garantizado, ya sea que uses leche, agua o bebidas vegetales.
+            <div className="bg-white rounded-3xl p-8 hover-lift shadow-lg">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-white text-2xl font-bold">Q</span>
+                </div>
+                <h3 className="text-2xl font-black text-[#1f3056] pt-2">
+                  ¿Sin grumos?
+                </h3>
+              </div>
+              <p className="text-[#4a5568] text-lg leading-relaxed pl-16">
+                <span className="font-bold text-[#2B5C9E]">¡100% sí!</span> Se disuelve completamente en 
+                cualquier líquido. Leche, agua, bebidas vegetales... <span className="font-bold">sin grumos garantizado</span> ✨
               </p>
             </div>
             
             {/* Pregunta 3 */}
-            <div className="bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-2xl p-6 md:p-8">
-              <h3 className="text-xl md:text-2xl font-bold text-[#1f3056] mb-4 flex items-start gap-3">
-                <span className="text-[#2B5C9E]">❓</span>
-                ¿Qué ingredientes contiene?
-              </h3>
-              <p className="text-[#4a5568] text-lg pl-9">
-                Avena 100% natural de la más alta calidad. Sin conservadores artificiales, 
-                sin exceso de azúcares. Rica en fibra, proteínas y vitaminas del complejo B.
+            <div className="bg-white rounded-3xl p-8 hover-lift shadow-lg">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-white text-2xl font-bold">Q</span>
+                </div>
+                <h3 className="text-2xl font-black text-[#1f3056] pt-2">
+                  ¿Qué tiene adentro?
+                </h3>
+              </div>
+              <p className="text-[#4a5568] text-lg leading-relaxed pl-16">
+                <span className="font-bold text-[#2B5C9E]">Avena 100% natural</span> de alta calidad. 
+                Sin conservadores artificiales, rica en fibra y proteínas. Simple y deliciosa 🌾
               </p>
             </div>
             
             {/* Pregunta 4 */}
-            <div className="bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-2xl p-6 md:p-8">
-              <h3 className="text-xl md:text-2xl font-bold text-[#1f3056] mb-4 flex items-start gap-3">
-                <span className="text-[#2B5C9E]">❓</span>
-                ¿Se puede preparar fría o solo caliente?
-              </h3>
-              <p className="text-[#4a5568] text-lg pl-9">
-                ¡Ambas! Puedes disfrutarla <strong>fría en batidos</strong> para el verano o 
-                <strong>caliente</strong> como avena tradicional. Se disuelve perfectamente en cualquier temperatura.
+            <div className="bg-white rounded-3xl p-8 hover-lift shadow-lg">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-white text-2xl font-bold">Q</span>
+                </div>
+                <h3 className="text-2xl font-black text-[#1f3056] pt-2">
+                  ¿Fría o caliente?
+                </h3>
+              </div>
+              <p className="text-[#4a5568] text-lg leading-relaxed pl-16">
+                <span className="font-bold text-[#2B5C9E]">¡Ambas!</span> Fría en batidos para el verano ❄️ 
+                o caliente como avena tradicional 🔥 Se disuelve perfecta en cualquier temperatura.
               </p>
             </div>
             
             {/* Pregunta 5 */}
-            <div className="bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-2xl p-6 md:p-8">
-              <h3 className="text-xl md:text-2xl font-bold text-[#1f3056] mb-4 flex items-start gap-3">
-                <span className="text-[#2B5C9E]">❓</span>
-                ¿Dónde puedo comprarla?
-              </h3>
-              <p className="text-[#4a5568] text-lg pl-9">
-                Puedes hacer tu pedido directamente por <strong>WhatsApp</strong> usando el botón flotante verde. 
-                Enviamos a toda la República Mexicana con entrega de 3-5 días hábiles.
+            <div className="bg-white rounded-3xl p-8 hover-lift shadow-lg">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-white text-2xl font-bold">Q</span>
+                </div>
+                <h3 className="text-2xl font-black text-[#1f3056] pt-2">
+                  ¿Dónde la compro?
+                </h3>
+              </div>
+              <p className="text-[#4a5568] text-lg leading-relaxed pl-16">
+                <span className="font-bold text-[#2B5C9E]">Por WhatsApp</span> 📱 usando el botón flotante. 
+                Enviamos a toda Colombia. Entrega en 3-5 días. ¡Súper fácil!
               </p>
             </div>
             
             {/* Pregunta 6 */}
-            <div className="bg-gradient-to-br from-[#f9e8b4] to-[#f4e4c1] rounded-2xl p-6 md:p-8">
-              <h3 className="text-xl md:text-2xl font-bold text-[#1f3056] mb-4 flex items-start gap-3">
-                <span className="text-[#2B5C9E]">❓</span>
-                ¿Es apta para personas con dieta vegana?
-              </h3>
-              <p className="text-[#4a5568] text-lg pl-9">
-                Sí, Reina Cremavena es 100% de origen vegetal. Puedes prepararla con bebidas vegetales 
-                (almendra, soya, avena) y es perfecta para dietas veganas y vegetarianas.
+            <div className="bg-white rounded-3xl p-8 hover-lift shadow-lg">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-white text-2xl font-bold">Q</span>
+                </div>
+                <h3 className="text-2xl font-black text-[#1f3056] pt-2">
+                  ¿Es vegana?
+                </h3>
+              </div>
+              <p className="text-[#4a5568] text-lg leading-relaxed pl-16">
+                <span className="font-bold text-[#2B5C9E]">¡Sí señor!</span> 100% de origen vegetal 🌱 
+                Perfecta con bebidas vegetales (almendra, soya, avena). Apta para veganos y vegetarianos.
               </p>
             </div>
           </div>
           
-          {/* CTA Final */}
-          <div className="mt-12 text-center bg-gradient-to-r from-[#2B5C9E] to-[#1f3056] rounded-2xl p-8">
-            <p className="text-white text-xl mb-6">
-              ¿Tienes otra pregunta? ¡Estamos aquí para ayudarte!
-            </p>
-            <a 
-              href="https://wa.me/5215512345678?text=Hola,%20tengo%20una%20pregunta%20sobre%20Reina%20Cremavena"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-white text-[#1f3056] px-8 py-4 rounded-full hover:bg-[#f4e4c1] transition-all duration-300 transform hover:scale-105 font-bold text-lg"
-            >
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-              </svg>
-              Escríbenos por WhatsApp
-            </a>
+          {/* CTA Final - Estilo Oat Haus */}
+          <div className="mt-16 text-center">
+            <div className="bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] rounded-3xl p-12 relative overflow-hidden">
+              {/* Elementos decorativos */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+                <div className="absolute bottom-0 left-0 w-80 h-80 bg-white rounded-full blur-3xl"></div>
+              </div>
+              
+              <div className="relative z-10">
+                <p className="text-4xl md:text-5xl font-black text-white mb-4">
+                  Still have questions?
+                </p>
+                <p className="text-xl md:text-2xl text-white/90 mb-8 font-medium">
+                  Estamos aquí para ti 💬
+                </p>
+                <a 
+                  href="https://wa.me/5215512345678?text=Hola,%20tengo%20una%20pregunta%20sobre%20Reina%20Cremavena"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 bg-white text-[#1f3056] px-10 py-5 rounded-full hover:bg-[#f4e4c1] transition-all duration-300 transform hover:scale-110 font-black text-xl shadow-2xl"
+                >
+                  <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                  </svg>
+                  Hit Us Up on WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contacto" className="py-16 px-6 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056]">
-        <div className="container mx-auto">
+      <section id="contacto" className="py-16 px-6 bg-gradient-to-br from-[#2B5C9E] to-[#1f3056] relative overflow-hidden">
+        {/* Onda decorativa superior */}
+        <div className="absolute top-0 left-0 w-full h-32 -mt-16">
+          <svg className="w-full h-full" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,64L80,69.3C160,75,320,85,480,85.3C640,85,800,75,960,64C1120,53,1280,43,1360,37.3L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="url(#gradient-contact)"/>
+            <defs>
+              <linearGradient id="gradient-contact" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style={{ stopColor: '#2B5C9E', stopOpacity: 1 }} />
+                <stop offset="100%" style={{ stopColor: '#1f3056', stopOpacity: 1 }} />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        
+        {/* Elementos decorativos con animación */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
+          <div className="absolute top-20 right-20 w-64 h-64 bg-white rounded-full blur-3xl animate-blob"></div>
+          <div className="absolute bottom-20 left-20 w-80 h-80 bg-white rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+          <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-[#f9e8b4] rounded-full blur-3xl animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div className="container mx-auto relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-white mb-6">Contáctanos</h2>
             <p className="text-xl text-gray-200 max-w-2xl mx-auto">
