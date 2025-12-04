@@ -15,7 +15,7 @@ export function ProductGallery() {
   const productImages: ProductImage[] = [
     {
       src: '/Logo.png',
-      alt: 'Reina Cremavena Casera - Empaque Premium',
+      alt: 'Cremavena Casera - Empaque Premium',
       title: 'Empaque Premium',
       description: 'Diseño elegante que garantiza frescura'
     },
@@ -27,7 +27,7 @@ export function ProductGallery() {
     },
     {
       src: '/Logo.png',
-      alt: 'Reina Cremavena - Producto',
+      alt: 'Cremavena - Producto',
       title: 'Calidad Certificada',
       description: '100% natural, sin grumos'
     }
@@ -47,7 +47,7 @@ export function ProductGallery() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-[#1f3056] mb-6">Galería del Producto</h2>
           <p className="text-xl text-[#4a5568] max-w-2xl mx-auto">
-            Descubre cada detalle de Reina Cremavena
+            Descubre cada detalle de Cremavena
           </p>
         </div>
 

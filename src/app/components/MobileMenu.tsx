@@ -10,6 +10,7 @@ export function MobileMenu({ isOpen, setIsOpen }: MobileMenuProps) {
     { href: '#producto', label: 'Producto' },
     { href: '#beneficios', label: 'Beneficios' },
     { href: '#recetas', label: 'Recetas' },
+    { href: '#comprar', label: '¿Cómo Comprar?' },
     { href: '#preguntas', label: 'FAQ' }
   ];
 
@@ -39,7 +40,7 @@ export function MobileMenu({ isOpen, setIsOpen }: MobileMenuProps) {
             <div className="flex items-center">
               <img 
                 src="/Logo.png" 
-                alt="Reina Cremavena Logo" 
+                alt="Cremavena Logo" 
                 className="h-14 w-auto object-contain"
               />
             </div>

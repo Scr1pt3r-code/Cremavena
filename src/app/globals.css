@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
-  /* Nueva paleta basada en el empaque real de Reina Cremavena */
+  /* Nueva paleta basada en el empaque real de Cremavena */
   --background: #f9e8b4;
   --foreground: #1f3056;
   --cream: #f9e8b4;           /* Fondo superior del empaque */

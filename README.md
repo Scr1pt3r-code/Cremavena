@@ -1,6 +1,6 @@
-# 🥛 Reina Cremavena - Página Web de Producto
+# 🥛 Cremavena - Página Web de Producto
 
-Una página web minimalista, creativa e interactiva para visualizar el producto Reina Cremavena, desarrollada con Next.js 15 y Tailwind CSS.
+Una página web minimalista, creativa e interactiva para visualizar el producto Cremavena, desarrollada con Next.js 15 y Tailwind CSS.
 
 ## ✨ Características
 
@@ -73,7 +73,7 @@ npm start
 
 ## 🎨 Paleta de Colores
 
-Basada en el producto Reina Cremavena:
+Basada en el producto Cremavena:
 
 ```css
 :root {
@@ -137,7 +137,7 @@ src/
 
 ## 🤝 Contribución
 
-Este proyecto fue desarrollado como una solución completa para la visualización del producto Reina Cremavena. Para modificaciones o mejoras:
+Este proyecto fue desarrollado como una solución completa para la visualización del producto Cremavena. Para modificaciones o mejoras:
 
 1. Fork el proyecto
 2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
@@ -151,4 +151,4 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más det
 
 ---
 
-**Desarrollado con ❤️ para Reina Cremavena**
+**Desarrollado con ❤️ para Cremavena**

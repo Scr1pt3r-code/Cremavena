@@ -17,8 +17,8 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Reina Cremavena - Energía Cremosa Natural",
-  description: "Descubre Reina Cremavena, la bebida de avena colombiana que te brinda energía natural, cremosidad irresistible y nutrición balanceada.",
+  title: "Cremavena - Energía Cremosa Natural",
+  description: "Descubre Cremavena, la bebida de avena colombiana que te brinda energía natural, cremosidad irresistible y nutrición balanceada.",
 };
 
 export default function RootLayout({
